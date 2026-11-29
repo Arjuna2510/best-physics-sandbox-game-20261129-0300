@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Atelier — a physics sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">◉</span>
+    <div>
+      <h1>Gravity Atelier</h1>
+      <p id="challenge-blurb">Pour, drop, build, topple.</p>
+    </div>
+  </div>
+  <div class="challenge-picker">
+    <label for="challenge">Challenge</label>
+    <select id="challenge"></select>
+    <span id="challenge-name" class="challenge-name">Free Play</span>
+  </div>
+  <div class="scoreboard" aria-live="polite">
+    <span id="score">Score 0</span>
+    <span id="progress">0 things placed</span>
+    <span id="counts">0 bodies · 0 grains</span>
+  </div>
+  <div class="controls">
+    <button id="pause" type="button" aria-pressed="false">⏸ Pause</button>
+    <button id="reset" type="button">↺ Reset</button>
+    <button id="flip" type="button" title="Flip gravity (G)">⇅ Flip gravity</button>
+    <button id="sound" type="button" aria-pressed="true">🔊 Sound on</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="toolbar" aria-label="Build tools">
+    <h2>Tools</h2>
+    <div id="tools" class="tools"></div>
+    <div class="sliders">
+      <label for="gravity">Gravity <output id="gravity-value">900 ↓</output></label>
+      <input id="gravity" type="range" min="-900" max="1800" step="50" value="900">
+      <label for="speed">Speed</label>
+      <select id="speed">
+        <option value="0.5">0.5× slow</option>
+        <option value="1" selected>1× normal</option>
+        <option value="2">2× fast</option>
+      </select>
+    </div>
+    <p class="keys">Keys: 1–9 tools · Space pause · R reset · G flip gravity · M mute</p>
+  </aside>
+  <main class="stage">
+    <canvas id="game" width="1280" height="720" aria-label="Gravity Atelier physics sandbox: drag tools onto the canvas to build and play"></canvas>
+    <p id="toast" class="toast" hidden></p>
+    <div id="result" class="result" hidden>
+      <div id="result-stars" class="stars">★★★</div>
+      <h2 id="result-title">Done!</h2>
+      <p id="result-text"></p>
+    </div>
+  </main>
+</div>
+<footer class="statusbar">
+  <span id="hint">Sand — Drag to pour golden sand</span>
+  <span id="status" role="status" aria-live="polite">Gravity Atelier. Pick a tool, then drag on the canvas.</span>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
